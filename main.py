@@ -2,14 +2,17 @@ import time
 import datetime
 import board
 import busio
+from dotenv import dotenv_values
 from adafruit_ht16k33 import segments
+
+config = dotenv_values()
+TWELVE_HOUR = config['HOUR_FORMAT'] == 12 if 'HOUR_FORMAT' in config else False
+BRIGHTNESS = float(config['BRIGHTNESS']) if 'BRIGHTNESS' in config else 0.5
 
 i2c = busio.I2C(board.SCL, board.SDA)
 display = segments.BigSeg7x4(i2c)
-display.brightness = 0.5
+display.brightness = BRIGHTNESS
 display.fill(False)
-
-TWELVE_HOUR = True
 
 def animate_digit(index, digit, frame=8):
     if digit is None:

@@ -47,7 +47,7 @@ https://community.microcenter.com/kb/articles/640-inland-rotary-encoder-module
 ```
 python3 -m venv ./clock --system-site-packages
 source clock/bin/activate
-pip install adafruit-circuitpython-ht16k33 adafruit-python-shell rpi.lgpio
+pip install adafruit-circuitpython-ht16k33 adafruit-python-shell rpi.lgpio dotenv
 ```
 
 
