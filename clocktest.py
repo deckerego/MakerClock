@@ -9,7 +9,13 @@ display = segments.BigSeg7x4(i2c)
 display.brightness = 0.5
 display.fill(False)
 
+TWELVE_HOUR = True
+
 def animate_digit(index, digit, frame=8):
+    if digit is None:
+        display.set_digit_raw(index, 0)
+        return
+
     bitmask_next = segments.NUMBERS[digit]
     bitmask_frame = bitmask_next >> frame
     display.set_digit_raw(index, bitmask_frame)
@@ -22,8 +28,13 @@ while True:
     now = datetime.datetime.now()
     if last_minute != now.minute:
         last_minute = now.minute
-        animate_digit(0, now.hour // 10)
-        animate_digit(1, now.hour % 10)
+        hour = now.hour
+        if TWELVE_HOUR:
+            hour = now.hour if now.hour <= 12 else now.hour % 12
+        hour_tens = hour // 10
+
+        animate_digit(0, None if TWELVE_HOUR and not hour_tens else hour_tens)
+        animate_digit(1, hour % 10)
         animate_digit(2, now.minute // 10)
         animate_digit(3, now.minute % 10)
         display.top_left_dot = now.hour >= 12
