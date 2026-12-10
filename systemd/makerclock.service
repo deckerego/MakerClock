@@ -5,7 +5,7 @@ Wants=network-online.target
 [Service]
 User=pi
 WorkingDirectory=/home/pi
-ExecStart=/home/pi/clock/bin/python /home/pi/clocktest.py --serve-in-foreground
+ExecStart=/home/pi/MakerClock/clock/bin/python /home/pi/MakerClock/main.py --serve-in-foreground
 Restart=on-failure
 StandardOutput=journal
 StandardError=journal
