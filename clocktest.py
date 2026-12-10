@@ -28,8 +28,10 @@ while True:
     now = datetime.datetime.now()
     if last_minute != now.minute:
         last_minute = now.minute
+
         hour = now.hour
         if TWELVE_HOUR:
+            display.top_left_dot = now.hour >= 12
             hour = now.hour if now.hour <= 12 else now.hour % 12
         hour_tens = hour // 10
 
@@ -37,7 +39,6 @@ while True:
         animate_digit(1, hour % 10)
         animate_digit(2, now.minute // 10)
         animate_digit(3, now.minute % 10)
-        display.top_left_dot = now.hour >= 12
 
     display._setindicator(0, True) #FIXME is there a public method?
     time.sleep(10)
