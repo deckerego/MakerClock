@@ -6,7 +6,7 @@ from dotenv import dotenv_values
 from adafruit_ht16k33 import segments
 
 config = dotenv_values()
-TWELVE_HOUR = config['HOUR_FORMAT'] == 12 if 'HOUR_FORMAT' in config else False
+TWELVE_HOUR = config['HOUR_FORMAT'] == '12' if 'HOUR_FORMAT' in config else False
 BRIGHTNESS = float(config['BRIGHTNESS']) if 'BRIGHTNESS' in config else 0.5
 
 i2c = busio.I2C(board.SCL, board.SDA)
