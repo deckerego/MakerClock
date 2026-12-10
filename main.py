@@ -44,5 +44,5 @@ while True:
         animate_digit(3, now.minute % 10)
 
     display._setindicator(0, True) #FIXME is there a public method?
-    time.sleep(10)
+    time.sleep(1.0)
 
